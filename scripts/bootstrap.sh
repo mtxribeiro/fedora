@@ -25,6 +25,7 @@ fi
 
 step "Removendo extensões desnecessárias do GNOME..."
 dnf remove -y \
+    gnome-shell-extension-appindicator \
     gnome-shell-extension-apps-menu \
     gnome-shell-extension-background-logo \
     gnome-shell-extension-launch-new-instance \
