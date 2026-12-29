@@ -14,7 +14,7 @@ step "Atualizando os metadados dos repositórios e os pacotes do sistema..."
 dnf upgrade --refresh -y
 
 step "Removendo pacotes inúteis..."
-dnf remove -y yelp
+dnf remove -y yelp malcontent-control
 
 step "Removendo arquivos sem uso..."
 user_home=$(getent passwd "${SUDO_USER:-root}" | cut -d: -f6)
