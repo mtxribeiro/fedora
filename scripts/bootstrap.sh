@@ -8,7 +8,7 @@ step() { printf '\n==> %s\n' "$1"; }
 
 step "Configurando o DNF..."
 dnf install -y dnf5-plugins
-dnf config-manager setopt max_parallel_downloads=10 fastestmirror=True
+dnf config-manager setopt max_parallel_downloads=8 fastestmirror=True
 
 step "Atualizando os metadados dos repositórios e os pacotes do sistema..."
 dnf upgrade --refresh -y
