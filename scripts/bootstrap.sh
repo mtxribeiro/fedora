@@ -1,3 +1,4 @@
+
 #!/usr/bin/env bash
 
 set -euo pipefail
@@ -13,8 +14,15 @@ dnf config-manager setopt max_parallel_downloads=10 fastestmirror=True
 step "Atualizando os metadados dos repositórios e os pacotes do sistema..."
 dnf upgrade --refresh -y
 
-step "Removendo o Yelp..."
+step "Removendo pacotes inúteis..."
 dnf remove -y yelp
+
+step "Removendo arquivos sem uso..."
+user_home=$(getent passwd "${SUDO_USER:-root}" | cut -d: -f6)
+
+if [[ -d "$user_home/.config/yelp" ]]; then
+    rm -rf -- "$user_home/.config/yelp"
+fi
 
 step "Removendo extensões desnecessárias do GNOME..."
 dnf remove -y \
@@ -33,6 +41,7 @@ dnf install -y rpmfusion-{free,nonfree}-appstream-data
 step "Instalando os codecs multimídia..."
 dnf install -y ffmpeg --allowerasing
 dnf group install -y multimedia --setopt=install_weak_deps=False --exclude=PackageKit-gstreamer-plugin
+
 if grep -qs 0x1002 /sys/class/drm/card*/device/vendor; then
     dnf install -y mesa-va-drivers-freeworld
 fi
