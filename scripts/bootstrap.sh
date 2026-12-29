@@ -1,4 +1,3 @@
-```bash
 #!/usr/bin/env bash
 
 set -euo pipefail
@@ -13,6 +12,9 @@ dnf config-manager setopt max_parallel_downloads=10 fastestmirror=True
 
 step "Atualizando os metadados dos repositórios e os pacotes do sistema..."
 dnf upgrade --refresh -y
+
+step "Removendo o Yelp..."
+dnf remove -y yelp
 
 step "Removendo extensões desnecessárias do GNOME..."
 dnf remove -y \
@@ -41,4 +43,3 @@ flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.f
 flatpak remote-modify --enable flathub
 
 step "Concluído. Reinicie o computador."
-```
